@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #1a2a32;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.game-container {
+    background: #0f1a1f;
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: min(95vw, 95vh);
+    max-width: 500px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #bcd4de;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.score {
+    background: #1e2f3a;
+    padding: 8px 16px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+}
+
+#score {
+    color: #ffd966;
+}
+
+.restart-btn {
+    background: #2e4a5c;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0f1a1f;
+    transition: 0.1s ease;
+    touch-action: manipulation;
+}
+
+.restart-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1e2f3a;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 2px #2e4a5c;
+    touch-action: none; /* предотвращает прокрутку при свайпах */
+}
+
+.controls {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.middle-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.control-btn {
+    background: #2e4a5c;
+    border: none;
+    color: #e0f2fe;
+    font-size: 2.2rem;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #0f1a1f;
+    transition: 0.08s ease;
+    touch-action: manipulation;
+}
+
+.control-btn:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
+
+.up {
+    margin-bottom: -6px;
+}
+
+/* для мобильных устройств увеличенная область касания */
+.control-btn::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 400px) {
+    .control-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+}
